@@ -37,14 +37,8 @@ class NLToSQL(dspy.Signature):
 class SynthesizeAnswer(dspy.Signature):
     """Synthesize answer from data.
 
-    IMPORTANT INSTRUCTIONS:
-    - If sql_results contains "NO_DATA_FOUND", the database query returned 0 rows
-    - In this case, final_answer should be a valid response indicating no data exists
-    - For count queries with no data: return 0
-    - For list queries with no data: return empty list []
-    - For numeric queries with no data: return 0 or 0.0
-    - For queries about specific items with no data: return "Not found" or appropriate null value
-    - DO NOT HALLUCINATE or make up data when NO_DATA_FOUND
+    If sql_results contains "NO_DATA_FOUND": return empty/null values matching format_hint (0, 0.0, [], {null fields}).
+    DO NOT HALLUCINATE data when query returns no results.
     """
     question: str = dspy.InputField()
     format_hint: str = dspy.InputField()

@@ -203,9 +203,6 @@ def synthesize_answer(
 
     # Check if SQL returned empty results
     sql_results_str = json.dumps(state["sql_results"]) if state["sql_results"] else ""
-    if state["sql"] and not state["sql_results"]:
-        # Query executed but returned no data - inform synthesizer
-        sql_results_str = "NO_DATA_FOUND: The SQL query executed successfully but returned 0 rows. No matching records exist in the database for the specified criteria."
 
     try:
         result = synthesizer(
